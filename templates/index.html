@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <h1>Cat or Dog?</h1>
+
+  <input type="file" id="imageInput">
+  <button onclick="classify()">Classify</button>
+
+  <p id="result"></p>
+
+  <script>
+    async function classify() {
+      const file = document.getElementById('imageInput').files[0];
+
+      const formData = new FormData();
+      formData.append('image', file);
+
+      const response = await fetch('/predict', { method: 'POST', body: formData });
+      const data = await response.json();
+
+      document.getElementById('result').textContent = data.label || data.error;
+    }
+  </script>
+</body>
+</html>
